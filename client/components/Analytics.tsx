@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, List, Zap } from 'lucide-react';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import type { TooltipProps } from 'recharts';
 import dayjs from 'dayjs';
@@ -72,7 +72,7 @@ const PortalTooltip = ({ active, payload, label, coordinate, chartId }: any) => 
 
 export default function Analytics() {
   const [isOpen, setIsOpen] = useState(true);
-  const [activeTab, setActiveTab] = useState<'analytics' | 'tasks'>('analytics');
+  const [activeTab, setActiveTab] = useState<'analytics' | 'tasks' | 'challenge'>('analytics');
   const [isExpandedOpen, setIsExpandedOpen] = useState(false);
   const [trendData, setTrendData] = useState<WeeklyTrendData[]>([]);
   const [breakdownData, setBreakdownData] = useState<WeeklyBreakdownData[]>([]);
@@ -219,14 +219,26 @@ export default function Analytics() {
               className={`flex flex-row items-center gap-2 cursor-pointer ${activeTab === 'tasks' ? '' : 'opacity-50 hover:opacity-80'}`}
               onClick={() => setActiveTab('tasks')}
             >
-              <img src="/graph.png" className="w-[30px] h-[30px] mr-[2px] object-contain"/>
+              <List className="w-[24px] h-[24px]" />
               <h2 className="text-[22px] font-bold">Task Master</h2>
+            </div>
+            <div
+              className={`flex flex-row items-center gap-2 cursor-pointer ${activeTab === 'challenge' ? '' : 'opacity-50 hover:opacity-80'}`}
+              onClick={() => setActiveTab('challenge')}
+            >
+              <Zap className="w-[24px] h-[24px]" />
+              <h2 className="text-[22px] font-bold">10K Challenge</h2>
             </div>
           </div>
 
           {activeTab === 'tasks' ? (
             <div className="text-center py-[40px] text-gray-600">
               <p className="font-semibold">Task Master</p>
+              <p className="text-[14px]">Coming soon.</p>
+            </div>
+          ) : activeTab === 'challenge' ? (
+            <div className="text-center py-[40px] text-gray-600">
+              <p className="font-semibold">10K Challenge</p>
               <p className="text-[14px]">Coming soon.</p>
             </div>
           ) : loading ? (
