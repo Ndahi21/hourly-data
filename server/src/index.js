@@ -93,6 +93,36 @@ app.delete('/api/hour', (req, res) => {
   return res.json({ deleted: true });
 });
 
+// Replace every hour of a day (used by paste day)
+app.put('/api/day', (req, res) => {
+  const { date, entries } = req.body ?? {};
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date)) || !Array.isArray(entries)) {
+    return res.status(400).json({ error: 'date (YYYY-MM-DD) and entries array are required' });
+  }
+
+  try {
+    // A failed insert rolls back the delete, leaving the day untouched
+    db.transaction(() => {
+      db.prepare('DELETE FROM hour_entries WHERE date = ?').run(String(date));
+      const insertStmt = db.prepare('INSERT INTO hour_entries (date, hour, subject_id) VALUES (?, ?, ?)');
+
+      entries.forEach((entry) => {
+        const { hour, subjectId } = entry ?? {};
+        if (!Number.isInteger(hour) || !Number.isInteger(subjectId)) {
+          throw new Error('Invalid entry format');
+        }
+        insertStmt.run(String(date), hour, subjectId);
+      });
+    })();
+
+    return res.json({ saved: true });
+  } catch (error) {
+    console.error('Failed to replace day:', error);
+    return res.status(400).json({ error: 'invalid entries' });
+  }
+});
+
 app.get('/api/week', (req, res) => {
   const { startDate } = req.query;
 

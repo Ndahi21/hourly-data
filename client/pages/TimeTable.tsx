@@ -13,6 +13,7 @@ export default function TimeTable() {
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [activePage, setActivePage] = useState<Page>('timetable');
   const [weekOffset, setWeekOffset] = useState(0); // 0 = current week, -1 = last week, +1 = next week
+  const [hoursVersion, setHoursVersion] = useState(0); // bumped to reload the grid after a paste
 
   const startDate = dayjs('2026-01-17');
   const today = dayjs();
@@ -27,6 +28,7 @@ export default function TimeTable() {
           onChangePage={setActivePage}
           onChangeWeekOffset={setWeekOffset}
           currentWeekStart={currentWeekStart}
+          onDayPasted={() => setHoursVersion((prev) => prev + 1)}
         />
         <div className="flex flex-row">
           <SideBar
@@ -39,6 +41,7 @@ export default function TimeTable() {
               <WeekHours
                 selectedSubject={selectedSubject}
                 currentWeekStart={currentWeekStart}
+                hoursVersion={hoursVersion}
               />
             )}
             {activePage === 'routine' && (

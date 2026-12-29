@@ -7,6 +7,7 @@ import { Subject } from './HourColors';
 type WeekHoursProps = {
   selectedSubject: Subject | null;
   currentWeekStart: dayjs.Dayjs;
+  hoursVersion: number;
 };
 
 type HourAssignment = {
@@ -15,7 +16,7 @@ type HourAssignment = {
   subjectId: number;
 };
 
-export default function WeekHours({ selectedSubject, currentWeekStart }: WeekHoursProps) {
+export default function WeekHours({ selectedSubject, currentWeekStart, hoursVersion }: WeekHoursProps) {
   const [paintedHours, setPaintedHours] = useState<Record<string, HourAssignment>>({});
   const [reviewOpenDay, setReviewOpenDay] = useState<number | null>(null);
   const [dayRatings, setDayRatings] = useState<Record<number, number>>({});
@@ -140,7 +141,7 @@ export default function WeekHours({ selectedSubject, currentWeekStart }: WeekHou
     };
 
     loadWeekData();
-  }, [weekStartDate]);
+  }, [weekStartDate, hoursVersion]);
 
   useEffect(() => {
     const loadDayRatings = async () => {
