@@ -21,6 +21,11 @@ db.exec(`
   );
 `);
 
+const subjectColumns = db.prepare('PRAGMA table_info(subjects)').all();
+if (!subjectColumns.some((column) => column.name === 'hidden')) {
+  db.exec('ALTER TABLE subjects ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0');
+}
+
 const createHourEntriesTable = `
   CREATE TABLE IF NOT EXISTS hour_entries (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

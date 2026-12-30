@@ -13,8 +13,26 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.get('/api/subjects', (_req, res) => {
-  const subjects = db.prepare('SELECT id, name, color FROM subjects ORDER BY id ASC').all();
+  const subjects = db
+    .prepare('SELECT id, name, color, hidden FROM subjects ORDER BY id ASC')
+    .all()
+    .map((subject) => ({ ...subject, hidden: Boolean(subject.hidden) }));
   res.json({ subjects });
+});
+
+app.patch('/api/subjects/:id', (req, res) => {
+  const { hidden } = req.body ?? {};
+
+  if (typeof hidden !== 'boolean') {
+    return res.status(400).json({ error: 'hidden must be true or false' });
+  }
+
+  const result = db.prepare('UPDATE subjects SET hidden = ? WHERE id = ?').run(Number(hidden), Number(req.params.id));
+  if (result.changes === 0) {
+    return res.status(404).json({ error: 'subject not found' });
+  }
+
+  return res.json({ saved: true });
 });
 
 app.post('/api/subjects', (req, res) => {

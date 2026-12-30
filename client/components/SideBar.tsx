@@ -43,7 +43,7 @@ const colorThemes = [
 
 type SideBarProps = {
   selectedSubject: Subject | null;
-  onSelectSubject: (subject: Subject) => void;
+  onSelectSubject: (subject: Subject | null) => void;
   onChangePage: (page: Page) => void;
 };
 
@@ -52,6 +52,40 @@ export default function SideBar({ selectedSubject, onSelectSubject, onChangePage
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [newSubjectName, setNewSubjectName] = useState('');
   const [newSubjectColor, setNewSubjectColor] = useState(colorChoices[0]);
+  const [restoreIds, setRestoreIds] = useState<number[]>([]); // hidden subjects to unhide on Save
+
+  const visibleSubjects = subjects.filter((subject) => !subject.hidden);
+  const hiddenSubjects = subjects.filter((subject) => subject.hidden);
+
+  const setSubjectHidden = async (id: number, hidden: boolean) => {
+    try {
+      const response = await fetch(`/api/subjects/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ hidden }),
+      });
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
+      setSubjects((prev) => prev.map((subject) => (subject.id === id ? { ...subject, hidden } : subject)));
+      return true;
+    } catch (error) {
+      console.error('Failed to update subject:', error);
+      window.alert('Could not update that subject.');
+      return false;
+    }
+  };
+
+  const hideSubject = async (subject: Subject) => {
+    if ((await setSubjectHidden(subject.id!, true)) && selectedSubject?.id === subject.id) {
+      onSelectSubject(null);
+    }
+  };
+
+  const toggleRestore = (id: number) => {
+    setRestoreIds((prev) => (prev.includes(id) ? prev.filter((other) => other !== id) : [...prev, id]));
+  };
 
   useEffect(() => {
     const loadSubjects = async () => {
@@ -66,7 +100,7 @@ export default function SideBar({ selectedSubject, onSelectSubject, onChangePage
           // Always prepend "Erase" as a frontend-only tool
           const subjectsWithErase = [{ name: 'Erase', color: 'white' }, ...data.subjects];
           setSubjects(subjectsWithErase);
-          onSelectSubject(data.subjects[0]);
+          onSelectSubject(data.subjects.find((subject) => !subject.hidden) ?? null);
         }
       } catch {
         // Keep local defaults if the API is not running.
@@ -79,7 +113,23 @@ export default function SideBar({ selectedSubject, onSelectSubject, onChangePage
   const saveSubject = async () => {
     const cleanName = newSubjectName.trim();
 
+    if (!cleanName && restoreIds.length === 0) {
+      return;
+    }
+
+    if (hiddenSubjects.some((subject) => subject.name === cleanName)) {
+      window.alert('A hidden subject already has that name. Select it under Hidden Subjects instead.');
+      return;
+    }
+
+    for (const id of restoreIds) {
+      if (!(await setSubjectHidden(id, false))) {
+        return;
+      }
+    }
+
     if (!cleanName) {
+      closeModal();
       return;
     }
 
@@ -105,14 +155,13 @@ export default function SideBar({ selectedSubject, onSelectSubject, onChangePage
       onSelectSubject(newSubject);
     }
 
-    setNewSubjectName('');
-    setNewSubjectColor(colorChoices[0]);
-    setIsAddOpen(false);
+    closeModal();
   };
 
   const closeModal = () => {
     setNewSubjectName('');
     setNewSubjectColor(colorChoices[0]);
+    setRestoreIds([]);
     setIsAddOpen(false);
   };
 
@@ -125,7 +174,12 @@ export default function SideBar({ selectedSubject, onSelectSubject, onChangePage
             <h1 className="text-[36px] pt-[10px] pl-[0px] mb-2 pb-2 font-bold">Hourly Data</h1>
           </a>
         </div>
-        <HourColors subjects={subjects} selectedSubject={selectedSubject} onSelectSubject={onSelectSubject} />
+        <HourColors
+          subjects={visibleSubjects}
+          selectedSubject={selectedSubject}
+          onSelectSubject={onSelectSubject}
+          onHideSubject={hideSubject}
+        />
 
         <div className="ml-[20px]">
           <button
@@ -208,6 +262,28 @@ export default function SideBar({ selectedSubject, onSelectSubject, onChangePage
                 <p className="text-[12px] mt-[8px] text-gray-700">Selected: {newSubjectColor}</p>
               </div>
             </div>
+
+            <p className="text-[14px] font-semibold mb-[6px]">Hidden Subjects</p>
+            {hiddenSubjects.length === 0 ? (
+              <p className="text-[12px] text-gray-600 mb-[14px]">No hidden subjects.</p>
+            ) : (
+              <div className="flex flex-wrap gap-[8px] mb-[14px] max-h-[120px] overflow-y-auto">
+                {hiddenSubjects.map((subject) => (
+                  <button
+                    key={subject.id}
+                    type="button"
+                    onClick={() => toggleRestore(subject.id!)}
+                    aria-pressed={restoreIds.includes(subject.id!)}
+                    className={`flex items-center gap-[8px] px-[8px] py-[4px] border rounded-[4px] text-[14px] hover:bg-gray-100 ${
+                      restoreIds.includes(subject.id!) ? 'border-black bg-gray-200' : 'border-gray-300'
+                    }`}
+                  >
+                    <span className="w-[16px] h-[16px] border border-black" style={{ backgroundColor: subject.color }} />
+                    {subject.name}
+                  </button>
+                ))}
+              </div>
+            )}
 
             <div className="flex gap-[8px] justify-end">
               <button
