@@ -188,7 +188,7 @@ export default function Analytics() {
     <>
       <div
         className={`fixed top-[36px] right-0 z-[9999] flex flex-row transition-transform duration-700 ease-in-out ${
-          isOpen ? 'translate-x-0' : 'translate-x-[380px]'
+          isOpen ? 'translate-x-0' : 'translate-x-[calc(100%-40px)]'
         }`}
       >
       {/* Tall vertical bar with chevron */}
@@ -205,7 +205,8 @@ export default function Analytics() {
 
       {/* Analytics panel */}
         <div
-          className="w-[380px] h-[calc(100vh-40px)] flex-shrink-0 bg-gray-100 p-[20px] py-[15px] overflow-y-auto"
+          // Raise 1200px for a wider gap beside the week grid, lower it for a narrower one
+          className="w-[max(380px,calc(100vw-1200px))] h-[calc(100vh-40px)] flex-shrink-0 bg-gray-100 p-[20px] py-[15px] overflow-y-auto"
         >
           <div className="flex flex-row items-center gap-8 mb-[12px]">
             <div
@@ -246,12 +247,12 @@ export default function Analytics() {
           ) : (
             <>
               {/* Line Chart - Hours Trend Over Weeks */}
-              <div className="bg-white p-[15px] py-[10px] rounded-[8px] mb-[10px] shadow-sm">
+              <div className="bg-white p-[20px] py-[10px] rounded-[8px] mb-[10px] shadow-sm">
                 <h3 className="text-[16px] font-semibold mb-[10px]">Hourly Trends</h3>
-                <ResponsiveContainer width="100%" height={200}>
+                <ResponsiveContainer width={310} height={200}>
                   <LineChart
                     data={lineChartData()}
-                    margin={{ top: 5, right: 5, left: 5, bottom: 20 }}
+                    margin={{ top: 5, right: 5, left: 5, bottom: 15 }}
                   >
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="week" style={{ fontSize: '12px' }} padding={{ left: 20, right: 20 }} />
@@ -272,9 +273,9 @@ export default function Analytics() {
               </div>
 
               {/* Stacked Bar Chart - Hours Breakdown per Week */}
-              <div className="bg-white p-[15px] py-[10px] rounded-[8px] mb-[10px] shadow-sm">
+              <div className="bg-white p-[20px] py-[10px] rounded-[8px] mb-[10px] shadow-sm">
                 <h3 className="text-[16px] font-semibold mb-[10px]">Subject Prominence</h3>
-                <ResponsiveContainer width="100%" height={200}>
+                <ResponsiveContainer width={310} height={200}>
                   <BarChart data={barChartData()}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="week" style={{ fontSize: '12px' }} />
