@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Expand, List, Zap } from 'lucide-react';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -70,9 +70,17 @@ const PortalTooltip = ({ active, payload, label, coordinate, chartId }: any) => 
   return createPortal(tooltipContent, document.body);
 }
 
+type Tab = 'analytics' | 'tasks' | 'challenge';
+
+const tabs: Array<{ id: Tab; label: string; icon: ReactNode }> = [
+  { id: 'analytics', label: 'Analytics', icon: <img src="/graph.png" alt="" className="w-[24px] h-[24px] object-contain" /> },
+  { id: 'tasks', label: 'Task Master', icon: <List className="w-[24px] h-[24px]" /> },
+  { id: 'challenge', label: '10K Challenge', icon: <Zap className="w-[24px] h-[24px]" /> },
+];
+
 export default function Analytics() {
   const [isOpen, setIsOpen] = useState(true);
-  const [activeTab, setActiveTab] = useState<'analytics' | 'tasks' | 'challenge'>('analytics');
+  const [activeTab, setActiveTab] = useState<Tab>('analytics');
   const [isExpandedOpen, setIsExpandedOpen] = useState(false);
   const [trendData, setTrendData] = useState<WeeklyTrendData[]>([]);
   const [breakdownData, setBreakdownData] = useState<WeeklyBreakdownData[]>([]);
@@ -208,28 +216,28 @@ export default function Analytics() {
           // Raise 1200px for a wider gap beside the week grid, lower it for a narrower one
           className="w-[max(380px,calc(100vw-1200px))] h-[calc(100vh-40px)] flex-shrink-0 bg-gray-100 p-[20px] py-[15px] overflow-y-auto"
         >
-          <div className="flex flex-row items-center gap-8 mb-[12px]">
-            <div
-              className={`flex flex-row items-center gap-2 cursor-pointer ${activeTab === 'analytics' ? '' : 'opacity-50 hover:opacity-80'}`}
-              onClick={() => setActiveTab('analytics')}
-            >
-              <img src="/graph.png" className="w-[30px] h-[30px] mr-[2px] object-contain"/>
-              <h2 className="text-[22px] font-bold">Analytics</h2>
-            </div>
-            <div
-              className={`flex flex-row items-center gap-2 cursor-pointer ${activeTab === 'tasks' ? '' : 'opacity-50 hover:opacity-80'}`}
-              onClick={() => setActiveTab('tasks')}
-            >
-              <List className="w-[24px] h-[24px]" />
-              <h2 className="text-[22px] font-bold">Task Master</h2>
-            </div>
-            <div
-              className={`flex flex-row items-center gap-2 cursor-pointer ${activeTab === 'challenge' ? '' : 'opacity-50 hover:opacity-80'}`}
-              onClick={() => setActiveTab('challenge')}
-            >
-              <Zap className="w-[24px] h-[24px]" />
-              <h2 className="text-[22px] font-bold">10K Challenge</h2>
-            </div>
+          {/* Fixed height keeps the content below from shifting when switching tabs */}
+          <div className="flex flex-row items-center gap-5 h-[44px] mt-[4px] mb-[10px]">
+            {tabs.map(({ id, label, icon }) =>
+              activeTab === id ? (
+                <div key={id} className="flex flex-row items-center gap-2 whitespace-nowrap">
+                  {icon}
+                  <h2 className="text-[18px] font-bold">{label}</h2>
+                </div>
+              ) : (
+                <button
+                  key={id}
+                  type="button"
+                  className="group relative flex cursor-pointer"
+                  onClick={() => setActiveTab(id)}
+                >
+                  <span className="opacity-50 group-hover:opacity-80">{icon}</span>
+                  <span className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-[6px] z-10 whitespace-nowrap rounded-[6px] bg-gray-800 px-[8px] py-[4px] text-[12px] text-white shadow-md opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+                    {label}
+                  </span>
+                </button>
+              )
+            )}
           </div>
 
           {activeTab === 'tasks' ? (
