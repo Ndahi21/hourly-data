@@ -1,6 +1,6 @@
 import { useState, useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, Expand, List, Zap } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, List, Zap, User, FlaskRound } from 'lucide-react';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import type { TooltipProps } from 'recharts';
 import dayjs from 'dayjs';
@@ -70,10 +70,12 @@ const PortalTooltip = ({ active, payload, label, coordinate, chartId }: any) => 
   return createPortal(tooltipContent, document.body);
 }
 
-type Tab = 'analytics' | 'tasks' | 'challenge';
+type Tab = 'profile' | 'analytics' | 'research' | 'tasks' | 'challenge';
 
 const tabs: Array<{ id: Tab; label: string; icon: ReactNode }> = [
+  { id: 'profile', label: 'Profile', icon: <User className="w-[24px] h-[24px]" /> },
   { id: 'analytics', label: 'Analytics', icon: <img src="/graph.png" alt="" className="w-[24px] h-[24px] object-contain" /> },
+  { id: 'research', label: 'Research', icon: <FlaskRound className="w-[24px] h-[24px]" /> },
   { id: 'tasks', label: 'Task Master', icon: <List className="w-[24px] h-[24px]" /> },
   { id: 'challenge', label: '10K Challenge', icon: <Zap className="w-[24px] h-[24px]" /> },
 ];
@@ -248,6 +250,16 @@ export default function Analytics() {
           ) : activeTab === 'challenge' ? (
             <div className="text-center py-[40px] text-gray-600">
               <p className="font-semibold">10K Challenge</p>
+              <p className="text-[14px]">Coming soon.</p>
+            </div>
+          ) : activeTab === 'profile' ? (
+            <div className="text-center py-[40px] text-gray-600">
+              <p className="font-semibold">Profile</p>
+              <p className="text-[14px]">Coming soon.</p>
+            </div>
+          ) : activeTab === 'research' ? (
+            <div className="text-center py-[40px] text-gray-600">
+              <p className="font-semibold">Research</p>
               <p className="text-[14px]">Coming soon.</p>
             </div>
           ) : loading ? (
