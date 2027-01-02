@@ -185,12 +185,12 @@ export default function SideBar({ selectedSubject, onSelectSubject, onChangePage
           <button
             type="button"
             onClick={() => setIsAddOpen(true)}
-            className="border border-[2px] border-solid border-[#777777] p-[10px] py-[4px] text-center bg-gray-200 cursor-pointer my-[12px] w-[240px] font-bold shadow-[5px_3px_3px_rgba(0,0,0,0.1)] rounded-[4px] hover:bg-gray-300"
+            className="border border-[2px] border-solid border-[#777777] p-[10px] py-[4px] text-center bg-gray-200 cursor-pointer my-[12px] w-[240px] font-bold shadow-[5px_3px_3px_rgba(0,0,0,0.1)] rounded-[6px] hover:bg-gray-300"
           >
             + Add Subject
           </button>
 
-          <div className="flex border border-[2px] border-solid border-[#777777] p-[10px] cursor-pointer mt-[12px] w-[240px] font-bold shadow-[5px_3px_3px_rgba(0,0,0,0.1)] rounded-[4px] hover:bg-gray-100">
+          <div className="flex border border-[2px] border-solid border-[#777777] p-[10px] cursor-pointer mt-[12px] w-[240px] font-bold shadow-[5px_3px_3px_rgba(0,0,0,0.1)] rounded-[6px] hover:bg-gray-100">
             <div className="flex flex-row items-center mx-auto gap-2">
               <Users className="w-[24px] h-[30px]"/>
               <p>Add Event</p>
@@ -198,7 +198,7 @@ export default function SideBar({ selectedSubject, onSelectSubject, onChangePage
           </div>
           <div
             onClick={() => onChangePage('routine')}
-            className="flex border border-[2px] border-solid border-[#777777] p-[10px] cursor-pointer mt-[12px] w-[240px] font-bold shadow-[5px_3px_3px_rgba(0,0,0,0.1)] rounded-[4px] hover:bg-gray-100">
+            className="flex border border-[2px] border-solid border-[#777777] p-[10px] cursor-pointer mt-[12px] w-[240px] font-bold shadow-[5px_3px_3px_rgba(0,0,0,0.1)] rounded-[6px] hover:bg-gray-100">
             <div className="flex flex-row items-center mx-auto gap-2">
               <CalendarSync className="w-[24px] h-[30px]"/>
               <p>Edit Routine</p>
@@ -206,7 +206,7 @@ export default function SideBar({ selectedSubject, onSelectSubject, onChangePage
           </div>
           <div
             onClick={() => onChangePage('tenK')}
-            className="flex border border-[2px] border-solid border-[#777777] p-[10px] cursor-pointer mt-[12px] w-[240px] font-bold shadow-[5px_3px_3px_rgba(0,0,0,0.1)] rounded-[4px] hover:bg-gray-100">
+            className="flex border border-[2px] border-solid border-[#777777] p-[10px] cursor-pointer mt-[12px] w-[240px] font-bold shadow-[5px_3px_3px_rgba(0,0,0,0.1)] rounded-[6px] hover:bg-gray-100">
             <div className="flex flex-row items-center mx-auto gap-2">
               <Zap className="w-[24px] h-[30px]"/>
               <p>10K Challenge</p>

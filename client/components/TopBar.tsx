@@ -81,7 +81,7 @@ export default function TopBar({ activePage, onChangePage, onChangeWeekOffset, c
   return (
     <div className="fixed top-0 left-[340px] right-0 z-50 bg-white pt-[28px] pb-[0px]">
       {/* Page navigation header */}
-      <div className="flex mb-[8px] items-center">
+      <div className="flex mb-[8px] gap-[12px] items-center">
         {activePage === 'timetable' && (
           <>
             <div className="justify-center w-[40px] flex items-center">
@@ -105,13 +105,11 @@ export default function TopBar({ activePage, onChangePage, onChangeWeekOffset, c
         <button
           type="button"
           onClick={() => onChangePage('routine')}
-          className={`border border-[2px] border-solid border-[#777777] p-[4px] text-center cursor-pointer w-[160px] font-bold hover:bg-gray-100 ${
+          className={`border border-[2px] border-solid border-[#777777] rounded-[6px] p-[6px] text-center cursor-pointer w-[160px] ml-[12px] font-bold hover:bg-gray-100 ${
             activePage === 'routine' ? 'bg-gray-200' : ''
           }`}
         >
-          <p className="mx-auto mix-blend-multiply ml-[2px] mt-[4px]">
-            Compare Routine
-          </p>
+          Compare Routine
         </button>
       </div>
       {activePage === 'timetable' && (

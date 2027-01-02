@@ -275,8 +275,16 @@ export default function Analytics() {
                     margin={{ top: 5, right: 5, left: 5, bottom: 15 }}
                   >
                     <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="week" style={{ fontSize: '12px' }} padding={{ left: 20, right: 20 }} />
-                    <YAxis style={{ fontSize: '12px' }} />
+                    <XAxis 
+                      dataKey="week" 
+                      style={{ fontSize: '12px' }} 
+                      padding={{ left: 20, right: 20 }}
+                      label={{ value: 'Week', position: 'insideBottom', offset: -6, style: { fontSize: '12px' } }}
+                    />
+                    <YAxis 
+                      style={{ fontSize: '12px' }} 
+                      label={{ value: 'Hours', angle: -90, position: 'insideLeft', style: { fontSize: '12px' } }}
+                    />
                     <Tooltip content={(props: TooltipProps<number, string>) => <PortalTooltip {...props} subjectColors={getSubjectColorMap()} chartId="line" />} />
                     {uniqueSubjects().map((subject) => (
                       <Line
@@ -296,10 +304,17 @@ export default function Analytics() {
               <div className="bg-white p-[20px] py-[10px] rounded-[8px] mb-[10px] shadow-sm">
                 <h3 className="text-[16px] font-semibold mb-[10px]">Subject Prominence</h3>
                 <ResponsiveContainer width={310} height={200}>
-                  <BarChart data={barChartData()}>
+                  <BarChart data={barChartData()} margin={{ top: 5, right: 5, left: 5, bottom: 15 }}>
                     <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="week" style={{ fontSize: '12px' }} />
-                    <YAxis style={{ fontSize: '12px' }} />
+                    <XAxis 
+                      dataKey="week"
+                      style={{ fontSize: '12px' }}
+                      label={{ value: 'Week', position: 'insideBottom', offset: -6, style: { fontSize: '12px' } }}
+                    />
+                    <YAxis 
+                      style={{ fontSize: '12px' }}
+                      label={{ value: 'Hours', angle: -90, position: 'insideLeft', style: { fontSize: '12px' } }}
+                    />
                     <Tooltip content={(props: TooltipProps<number, string>) => <PortalTooltip {...props} subjectColors={getSubjectColorMap()} chartId="bar" />} />
                     {sortedSubjectsForStack().map((subject) => (
                       <Bar
